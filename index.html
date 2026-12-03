@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MarketKita — belanja mudah, pilihan lebih dekat.">
+  <title>MarketKita — Belanja Lebih Mudah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">Gratis ongkir untuk pesanan pertama kamu <span>•</span> Belanja nyaman di MarketKita</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MarketKita beranda"><span class="brand-mark">M</span><span>Market<span class="brand-accent">Kita.</span></span></a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a class="active" href="#beranda">Beranda</a><a href="#produk">Produk</a><a href="#kategori">Kategori</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button mobile-search" id="mobileSearchBtn" aria-label="Cari"><span>⌕</span></button>
+      <button class="icon-button" id="accountBtn" aria-label="Akun">♙</button>
+      <button class="cart-button" id="cartBtn" aria-label="Buka keranjang"><span>♧</span><span class="cart-label">Keranjang</span><b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-wrap page-width" id="beranda">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> TEMUKAN YANG KAMU BUTUHKAN</span>
+          <h1>Belanja lebih mudah,<br><em>pilihan tanpa batas.</em></h1>
+          <p>Dari kebutuhan harian sampai barang impian, semua bisa kamu temukan di satu tempat.</p>
+          <a class="primary-button hero-cta" href="#produk">Mulai belanja <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-circle"><span class="hero-spark">✳</span><span class="hero-bag">MK</span></div>
+          <div class="floating-card card-top"><span>✦</span> Pilihan terbaik</div>
+          <div class="floating-card card-bottom"><strong>01</strong><span>Temukan favoritmu</span></div>
+        </div>
+        <div class="hero-index">01 <span>/</span> 03</div>
+      </div>
+    </section>
+
+    <section class="search-section page-width" aria-label="Pencarian produk">
+      <div class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Cari produk yang kamu inginkan..." autocomplete="off"><button id="searchBtn">Cari produk</button></div>
+      <p class="search-hint">Populer: <button class="keyword" data-search="headphone">Headphone</button><button class="keyword" data-search="keyboard">Keyboard</button><button class="keyword" data-search="tas">Tas</button></p>
+    </section>
+
+    <section class="category-section page-width" id="kategori">
+      <div class="section-heading"><div><span class="section-kicker">JELAJAHI</span><h2>Belanja berdasarkan kategori</h2></div><span class="section-note">Pilih kategori favoritmu</span></div>
+      <div class="category-grid">
+        <button class="category-card selected" data-category="Semua"><span class="category-icon all-icon">✳</span><span><strong>Semua</strong><small>Lihat semuanya</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Elektronik"><span class="category-icon electronics">⌁</span><span><strong>Elektronik</strong><small>Gadget & aksesori</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Fashion"><span class="category-icon fashion">◇</span><span><strong>Fashion</strong><small>Gaya sehari-hari</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Rumah"><span class="category-icon home">⌂</span><span><strong>Rumah</strong><small>Temani aktivitasmu</small></span><span class="category-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="products-section page-width" id="produk">
+      <div class="section-heading product-heading"><div><span class="section-kicker">PILIHAN UNTUKMU</span><h2>Produk pilihan</h2><p class="section-description">Barang menarik yang mungkin kamu suka.</p></div><label class="sort-wrap">Urutkan <select id="sortSelect"><option value="featured">Rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></label></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci lain, ya.</p>
+    </section>
+
+    <section class="bottom-banner page-width"><div><span class="section-kicker">MARKETKITA MEMBERS</span><h2>Temukan barang yang<br>pas buat kamu.</h2><p>Jelajahi pilihan produk dan temukan inspirasi baru setiap hari.</p></div><a href="#produk" class="outline-button">Jelajahi produk <span>↗</span></a><div class="banner-decoration">MK.</div></section>
+  </main>
+
+  <footer class="footer"><div class="page-width footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span>Market<span class="brand-accent">Kita.</span></span></a><p>Belanja mudah, pilihan lebih dekat.</p><small>© 2026 MarketKita. Prototype pembelajaran.</small></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-header"><div><span class="section-kicker">PESANANMU</span><h2>Keranjang</h2></div><button class="close-button" id="closeCart" aria-label="Tutup">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><span>♧</span><h3>Keranjang masih kosong</h3><p>Yuk, temukan produk yang kamu suka.</p></div></div>
+    <div class="cart-summary"><div><span>Subtotal</span><strong id="cartSubtotal">Rp0</strong></div><button class="primary-button checkout-button" id="checkoutBtn">Lanjut checkout <span>→</span></button><small>Checkout pada prototype ini masih berupa simulasi.</small></div>
+  </aside>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close-button modal-close" id="closeModal" aria-label="Tutup">×</button><div id="modalContent"></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
